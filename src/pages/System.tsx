@@ -7,6 +7,7 @@ import { useEffect, useState } from 'react';
 import ReactTimeAgo from 'react-time-ago';
 import { useHeader } from '../hooks/useHeader';
 import isMobile from '../hooks/useIsMobile';
+import SimpleLink from '../components/SimpleLink';
 
 function SystemPage({ systems }: { systems: any }) {
   const { systemId } = useParams();
@@ -116,35 +117,35 @@ const TalkgroupCard = ({
   );
   return (
     <div ref={ref}>
-      <Card
-        shadow={hovered ? 'md' : 'sm'}
-        mt="md"
-        padding="md"
-        radius="md"
-        withBorder
-        component="a"
-        href={`/systems/${systemId}/talkgroups/${talkgroup.id}`}
-      >
-        {mobile ? (
-          <>
-            <Group justify="flex-start" gap="xs">
-              <Badge variant="default">{talkgroup.id}</Badge>
-              <Text fw={500}>{talkgroup.name}</Text>
-            </Group>
-            {description}
-            {lastSeen}
-          </>
-        ) : (
-          <Group justify="space-between">
-            <Group justify="flex-start" gap="xs">
-              <Badge variant="default">{talkgroup.id}</Badge>
-              <Text fw={500}>{talkgroup.name}</Text>
+      <SimpleLink to={`/systems/${systemId}/talkgroups/${talkgroup.id}`}>
+        <Card
+          shadow={hovered ? 'md' : 'sm'}
+          mt="md"
+          padding="md"
+          radius="md"
+          withBorder
+        >
+          {mobile ? (
+            <>
+              <Group justify="flex-start" gap="xs">
+                <Badge variant="default">{talkgroup.id}</Badge>
+                <Text fw={500}>{talkgroup.name}</Text>
+              </Group>
               {description}
+              {lastSeen}
+            </>
+          ) : (
+            <Group justify="space-between">
+              <Group justify="flex-start" gap="xs">
+                <Badge variant="default">{talkgroup.id}</Badge>
+                <Text fw={500}>{talkgroup.name}</Text>
+                {description}
+              </Group>
+              {lastSeen}
             </Group>
-            {lastSeen}
-          </Group>
-        )}
-      </Card>
+          )}
+        </Card>
+      </SimpleLink>
     </div>
   );
 };
