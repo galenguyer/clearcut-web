@@ -15,9 +15,13 @@ function App() {
   const mobile = isMobile();
 
   return (
-    <AppShell header={{ height: 60 }} footer={mobile ? { height: 60 } : undefined} padding={mobile ? "md" : "6em"}>
-      <AppShell.Header p="sm" px={mobile ? "sm" : "xl"}>
-        <Group justify='space-between'>
+    <AppShell
+      header={{ height: 60 }}
+      footer={mobile ? { height: 60 } : undefined}
+      padding={mobile ? 'md' : '6em'}
+    >
+      <AppShell.Header p="sm" px={mobile ? 'sm' : 'xl'}>
+        <Group justify="space-between">
           <Group>
             {link ? (
               <SimpleLink to={link}>
@@ -28,11 +32,12 @@ function App() {
             )}
             {info && (
               <>
-                {!mobile ? <VerticalLine /> : ""} <Text py={mobile ? "0" : ""}>{info}</Text>
+                {!mobile ? <VerticalLine /> : ''}{' '}
+                <Text py={mobile ? '0' : ''}>{info}</Text>
               </>
             )}
           </Group>
-          {(!mobile || !info) ?  <ColorToggle /> : ""}
+          {!mobile || !info ? <ColorToggle /> : ''}
         </Group>
       </AppShell.Header>
       <AppShell.Main pt="var(--app-shell-header-offset, 0px)">
