@@ -58,7 +58,7 @@ function SystemPage({ systems }: { systems: any }) {
 
   const tgFilter = (talkgroup: ITalkGroup) => {
     return (
-      showAll ||
+      (talkgroup.lastSeen != undefined && showAll) ||
       new Date(talkgroup.lastSeen * 1000) >
         new Date(Date.now() - 1000 * 60 * 60 * 24)
     );
