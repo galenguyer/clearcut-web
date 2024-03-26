@@ -1,4 +1,4 @@
-import { AppShell, Group, Text, Title } from '@mantine/core';
+import { AppShell, Group, Text, Title, Button, Container, Center } from '@mantine/core';
 import HomePage from './pages/Home';
 import SystemPage from './pages/System';
 import { Routes, Route } from 'react-router-dom';
@@ -7,6 +7,7 @@ import SimpleLink from './components/SimpleLink';
 import { useHeader } from './hooks/useHeader';
 import VerticalLine from './components/VerticalLine';
 import isMobile from './hooks/useIsMobile';
+import ColorToggle from './components/ColorToggle';
 
 function App() {
   const { brand, link, info } = useHeader();
@@ -14,21 +15,24 @@ function App() {
   const mobile = isMobile();
 
   return (
-    <AppShell header={{ height: 60 }} padding={mobile ? "md" : "6em"}>
+    <AppShell header={{ height: 60 }} footer={mobile ? { height: 60 } : undefined} padding={mobile ? "md" : "6em"}>
       <AppShell.Header p="sm" px={mobile ? "sm" : "xl"}>
-        <Group>
-          {link ? (
-            <SimpleLink to={link}>
-              <Title order={2}>{brand}</Title>{' '}
-            </SimpleLink>
-          ) : (
-            <Title order={2}>{brand}</Title>
-          )}
-          {info && (
-            <>
-              {!mobile ? <VerticalLine /> : ""} <Text py={mobile ? "0" : ""}>{info}</Text>
-            </>
-          )}
+        <Group justify='space-between'>
+          <Group>
+            {link ? (
+              <SimpleLink to={link}>
+                <Title order={2}>{brand}</Title>{' '}
+              </SimpleLink>
+            ) : (
+              <Title order={2}>{brand}</Title>
+            )}
+            {info && (
+              <>
+                {!mobile ? <VerticalLine /> : ""} <Text py={mobile ? "0" : ""}>{info}</Text>
+              </>
+            )}
+          </Group>
+          {(!mobile || !info) ?  <ColorToggle /> : ""}
         </Group>
       </AppShell.Header>
       <AppShell.Main pt="var(--app-shell-header-offset, 0px)">
