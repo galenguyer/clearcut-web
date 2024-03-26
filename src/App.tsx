@@ -1,4 +1,4 @@
-import { AppShell, Group, Text, Title, Button, Container, Center } from '@mantine/core';
+import { AppShell, Group, Text, Title } from '@mantine/core';
 import HomePage from './pages/Home';
 import SystemPage from './pages/System';
 import { Routes, Route } from 'react-router-dom';
