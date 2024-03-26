@@ -1,11 +1,13 @@
 import { Card, Text } from '@mantine/core';
 import { useHover } from '@mantine/hooks';
 
-import useFetch from '../hooks/useFetch';
+import { useHeader } from '../hooks/useHeader';
 import { ISystem } from '../types';
+import { useEffect } from 'react';
 
-function HomePage() {
-  const { data: systems, isLoading, error } = useFetch('/api/v1/systems');
+function HomePage({ systems }: { systems: any }) {
+  const { data: systemsData, isLoading, error } = systems;
+  const { setHeader } = useHeader();
 
   if (isLoading) {
     return <>Loading...</>;
@@ -14,9 +16,17 @@ function HomePage() {
     throw error;
   }
 
+  useEffect(() => {
+    setHeader({
+      brand: 'ClearCut',
+      link: undefined,
+      info: undefined,
+    });
+  }, []);
+
   return (
     <>
-      {systems.map((system: any) => {
+      {systemsData.map((system: any) => {
         return <SystemCard key={system.id} system={system} />;
       })}
     </>

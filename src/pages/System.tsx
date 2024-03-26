@@ -1,34 +1,64 @@
-import { ITalkGroup } from '../types';
+import { ISystem, ITalkGroup } from '../types';
 import { useParams } from 'react-router-dom';
 import { useHover } from '@mantine/hooks';
 import { Badge, Card, Group, Text } from '@mantine/core';
 import useFetch from '../hooks/useFetch';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import ReactTimeAgo from 'react-time-ago';
+import { useHeader } from '../hooks/useHeader';
 
-function SystemPage() {
+function SystemPage({ systems }: { systems: any }) {
   const { systemId } = useParams();
-  const [showAll, _] = useState(false);
+  const { setHeader } = useHeader();
 
   const {
-    data: talkgroups,
-    isLoading,
-    error,
+    data: systemsData,
+    isLoading: systemsIsLoading,
+    error: systemsError,
+  }: { data: ISystem[]; isLoading: boolean; error: any } = systems;
+  const {
+    data: talkgroupsData,
+    isLoading: talkgroupsIsLoading,
+    error: talkgroupsError,
   }: { data: ITalkGroup[]; isLoading: boolean; error: any } = useFetch(
     `/api/v1/talkgroups?system=${systemId}`,
   );
+  const [showAll, _] = useState(false);
 
-  if (isLoading) {
+  useEffect(() => {
+    if (
+      systemsData &&
+      systemsData.find((s) => {
+        return s.id == systemId;
+      })
+    ) {
+      setHeader({
+        brand: 'ClearCut',
+        link: '/',
+        info: systemsData.find((s) => {
+          return s.id == systemId;
+        })?.name,
+      });
+    }
+  }, [systemsData, systemId]);
+
+  if (!systemId) {
+    return <>missing systemId</>;
+  }
+  if (systemsIsLoading || talkgroupsIsLoading) {
     return <>Loading...</>;
   }
-  if (error) {
-    throw error;
+  if (systemsError) {
+    throw systemsError;
+  }
+  if (talkgroupsError) {
+    throw talkgroupsError;
   }
 
   return (
     <>
-      {talkgroups &&
-        talkgroups
+      {talkgroupsData &&
+        talkgroupsData
           .filter((talkgroup) => {
             return (
               showAll ||
@@ -41,6 +71,7 @@ function SystemPage() {
               <TalkgroupCard
                 key={talkgroup.id}
                 talkgroup={talkgroup}
+                systemId={systemId}
               ></TalkgroupCard>
             );
           })}
@@ -48,7 +79,13 @@ function SystemPage() {
   );
 }
 
-const TalkgroupCard = ({ talkgroup }: { talkgroup: ITalkGroup }) => {
+const TalkgroupCard = ({
+  talkgroup,
+  systemId,
+}: {
+  talkgroup: ITalkGroup;
+  systemId: string;
+}) => {
   const { hovered, ref } = useHover();
 
   return (
@@ -59,6 +96,8 @@ const TalkgroupCard = ({ talkgroup }: { talkgroup: ITalkGroup }) => {
         padding="md"
         radius="md"
         withBorder
+        component="a"
+        href={`/systems/${systemId}/talkgroups/${talkgroup.id}`}
       >
         <Group justify="space-between">
           <Group justify="flex-start" gap="xs">
