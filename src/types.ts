@@ -10,7 +10,7 @@ export interface ITalkGroup {
   description: string;
   category: string;
   transcribe: boolean;
-  lastSeen: string;
+  lastSeen: number;
 }
 
 export interface ICall {
