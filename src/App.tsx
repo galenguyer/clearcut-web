@@ -6,14 +6,16 @@ import useFetch from './hooks/useFetch';
 import SimpleLink from './components/SimpleLink';
 import { useHeader } from './hooks/useHeader';
 import VerticalLine from './components/VerticalLine';
+import isMobile from './hooks/useIsMobile';
 
 function App() {
   const { brand, link, info } = useHeader();
   const systems = useFetch('/api/v1/systems');
+  const mobile = isMobile();
 
   return (
-    <AppShell header={{ height: 60 }} padding="6em">
-      <AppShell.Header p="sm" px="xl">
+    <AppShell header={{ height: 60 }} padding={mobile ? "md" : "6em"}>
+      <AppShell.Header p="sm" px={mobile ? "sm" : "xl"}>
         <Group>
           {link ? (
             <SimpleLink to={link}>
@@ -24,7 +26,7 @@ function App() {
           )}
           {info && (
             <>
-              <VerticalLine /> <Text>{info}</Text>
+              {!mobile ? <VerticalLine /> : ""} <Text py={mobile ? "0" : ""}>{info}</Text>
             </>
           )}
         </Group>
