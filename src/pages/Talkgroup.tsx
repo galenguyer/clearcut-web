@@ -105,8 +105,10 @@ const TalkgroupPage = () => {
             setOldestTimestamp(data[data.length - 1].startTime);
           } else {
             console.log('no calls returned', oldestTs);
-            setOldestTimestamp(null);
+            setOldestTimestamp(null); // TODO: is this right?
           }
+        })
+        .finally(() => {
           setIsLoadingMore(false);
         });
     }
