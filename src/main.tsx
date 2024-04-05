@@ -8,6 +8,7 @@ import '@mantine/core/styles.css';
 import TimeAgo from 'javascript-time-ago';
 import en from 'javascript-time-ago/locale/en';
 import { HeaderProvider } from './hooks/useHeader.tsx';
+import { SystemsProvider } from './hooks/useSystems.tsx';
 
 TimeAgo.addDefaultLocale(en);
 
@@ -15,9 +16,11 @@ ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
     <BrowserRouter>
       <MantineProvider theme={DEFAULT_THEME}>
-        <HeaderProvider>
-          <App />
-        </HeaderProvider>
+        <SystemsProvider>
+          <HeaderProvider>
+            <App />
+          </HeaderProvider>
+        </SystemsProvider>
       </MantineProvider>
     </BrowserRouter>
   </React.StrictMode>,

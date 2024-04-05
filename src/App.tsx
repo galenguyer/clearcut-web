@@ -8,6 +8,7 @@ import { useHeader } from './hooks/useHeader';
 import VerticalLine from './components/VerticalLine';
 import isMobile from './hooks/useIsMobile';
 import ColorToggle from './components/ColorToggle';
+import TalkgroupPage from './pages/Talkgroup';
 
 function App() {
   const { brand, link, info } = useHeader();
@@ -43,9 +44,10 @@ function App() {
       <AppShell.Main pt="var(--app-shell-header-offset, 0px)">
         <Routes>
           <Route path="/" element={<HomePage systems={systems} />} />
+          <Route path="/systems/:systemId" element={<SystemPage />} />
           <Route
-            path="/systems/:systemId"
-            element={<SystemPage systems={systems} />}
+            path="/systems/:systemId/talkgroups/:talkgroupId"
+            element={<TalkgroupPage />}
           />
         </Routes>
       </AppShell.Main>
